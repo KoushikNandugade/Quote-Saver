@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Quote Saver</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: whitesmoke;
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .container {
+        background: white;
+        width: 380px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px lightgray;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid gray;
+        border-radius: 8px;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: dimgray;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    li {
+        background: white;
+        border: 1px solid lightgray;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .remove {
+        background: crimson;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+
+    .remove:hover {
+        background: firebrick;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Mini Quote Saver</h2>
+    <input type="text" id="quoteInput" placeholder="Type your quote">
+    <button id="addBtn">Add Quote</button>
+
+    <ul id="quoteList"></ul>
+</div>
+
+<script>
+    const input = document.getElementById("quoteInput")
+    const addBtn = document.getElementById("addBtn")
+    const list = document.getElementById("quoteList")
+
+    let quotes = JSON.parse(localStorage.getItem("quotes")) || []
+
+    function render() {
+        list.innerHTML = ""
+        quotes.forEach((q, index) => {
+            const li = document.createElement("li")
+            const text = document.createElement("span")
+            const removeBtn = document.createElement("button")
+
+            text.textContent = q
+            removeBtn.textContent = "Delete"
+            removeBtn.className = "remove"
+            removeBtn.onclick = () => {
+                quotes.splice(index, 1)
+                localStorage.setItem("quotes", JSON.stringify(quotes))
+                render()
+            }
+
+            li.appendChild(text)
+            li.appendChild(removeBtn)
+            list.appendChild(li)
+        })
+    }
+
+    addBtn.onclick = () => {
+        const value = input.value.trim()
+        if (value) {
+            quotes.push(value)
+            localStorage.setItem("quotes", JSON.stringify(quotes))
+            input.value = ""
+            render()
+        }
+    }
+
+    render()
+</script>
+</body>
+</html>
